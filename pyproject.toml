@@ -51,4 +51,4 @@ source = ["beta_evidence_field"]
 [tool.coverage.report]
 show_missing = true
 skip_covered = true
-fail_under   = 95
+fail_under   = 100
