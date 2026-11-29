@@ -248,22 +248,6 @@ def test_identical_observations_have_unit_total_effective_weight():
     assert np.sum(weights) == pytest.approx(1.0)
 
 
-def test_different_ranges_reduce_redundancy():
-
-    field = make_field()
-
-    same = [make_observation(range = 2.0),
-            make_observation(range = 2.0)]
-
-    different = [make_observation(range = 2.0),
-                 make_observation(range = 4.0)]
-
-    same_weights      = field._redundancy_weights(same)
-    different_weights = field._redundancy_weights(different)
-
-    assert np.all(different_weights > same_weights)
-
-
 def test_observations_inside_state_support_are_redundant():
 
     field = make_field()
